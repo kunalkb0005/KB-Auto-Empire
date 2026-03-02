@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KB Auto Empire - Premium Pre-Owned Cars</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1a1a2e',
+            secondary: '#16213e',
+            accent: '#e94560',
+            gold: '#f5a623',
+            cream: '#faf8f5'
+          },
+          fontFamily: {
+            outfit: ['Outfit', 'sans-serif'],
+            playfair: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { box-sizing: border-box; }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #e94560 0%, #f5a623 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card-shine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.5s;
+    }
+    
+    .card-shine:hover::before {
+      left: 100%;
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #e94560, #f5a623);
+      transition: width 0.3s;
+    }
+    
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(233, 69, 96, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(233, 69, 96, 0.8); }
+    }
+    
+    .slide-in {
+      animation: slideIn 0.6s ease-out forwards;
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .car-card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .car-card:hover {
+      transform: translateY(-12px) scale(1.02);
+    }
+    
+    .hero-pattern {
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(233, 69, 96, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(245, 166, 35, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(233, 69, 96, 0.05) 0%, transparent 50%);
+    }
+    
+    .testimonial-card {
+      background: linear-gradient(135deg, rgba(26, 26, 46, 0.9) 0%, rgba(22, 33, 62, 0.9) 100%);
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #e94560;
+      box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.2);
+    }
+    
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    
+    .gallery-thumb {
+      transition: all 0.3s;
+    }
+    
+    .gallery-thumb:hover, .gallery-thumb.active {
+      border-color: #e94560;
+      transform: scale(1.05);
+    }
+    
+    .spec-row:nth-child(odd) {
+      background: rgba(233, 69, 96, 0.05);
+    }
+    
+    .filter-chip {
+      transition: all 0.3s;
+    }
+    
+    .filter-chip:hover, .filter-chip.active {
+      background: linear-gradient(135deg, #e94560, #f5a623);
+      color: white;
+      border-color: transparent;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+    
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+    }
+    
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-outfit bg-cream text-primary overflow-auto">
+  <div id="app" class="w-full min-h-full"><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 sm:h-20"><!-- Logo -->
+      <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+       <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-accent to-gold flex items-center justify-center"><span class="text-white font-bold text-lg sm:text-xl">KB</span>
+       </div>
+       <div class="hidden sm:block">
+        <h1 class="text-white font-bold text-lg leading-tight">Auto Empire</h1>
+        <p class="text-white/60 text-xs">Premium Pre-Owned</p>
+       </div>
+      </div><!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8"><a onclick="navigateTo('home')" class="nav-link text-white/90 hover:text-white cursor-pointer transition" data-page="home">Home</a> <a onclick="navigateTo('inventory')" class="nav-link text-white/90 hover:text-white cursor-pointer transition" data-page="inventory">Inventory</a> <a onclick="navigateTo('about')" class="nav-link text-white/90 hover:text-white cursor-pointer transition" data-page="about">About Us</a> <a onclick="navigateTo('contact')" class="nav-link text-white/90 hover:text-white cursor-pointer transition" data-page="contact">Contact</a>
+      </div><!-- CTA & Mobile Menu -->
+      <div class="flex items-center gap-3"><a href="tel:+919876543210" class="hidden sm:flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-accent to-gold rounded-full text-white font-medium hover:shadow-lg hover:shadow-accent/30 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg><span id="nav-phone">Call Now</span> </a> <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-white">
+        <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg></button>
+      </div>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed top-16 right-0 w-64 h-screen bg-primary border-l border-white/10 p-6 md:hidden">
+     <div class="flex flex-col gap-4"><a onclick="navigateTo('home'); toggleMobileMenu();" class="text-white/90 hover:text-white py-2 cursor-pointer">Home</a> <a onclick="navigateTo('inventory'); toggleMobileMenu();" class="text-white/90 hover:text-white py-2 cursor-pointer">Inventory</a> <a onclick="navigateTo('about'); toggleMobileMenu();" class="text-white/90 hover:text-white py-2 cursor-pointer">About Us</a> <a onclick="navigateTo('contact'); toggleMobileMenu();" class="text-white/90 hover:text-white py-2 cursor-pointer">Contact</a> <a href="tel:+919876543210" class="mt-4 flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-accent to-gold rounded-full text-white font-medium">
+       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+       </svg> Call Now </a>
+     </div>
+    </div>
+   </nav><!-- HOME PAGE -->
+   <div id="page-home" class="page active"><!-- Hero Section -->
+    <section class="relative min-h-screen hero-pattern pt-20">
+     <div class="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-primary"></div>
+     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+       <div class="text-center lg:text-left slide-in">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm mb-6"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> <span class="text-white/80 text-sm">Trusted by 5000+ Happy Customers</span>
+        </div>
+        <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-playfair font-bold text-white leading-tight mb-6">Find Your <span class="gradient-text">Dream Car</span> Today</h1>
+        <p id="hero-subtitle" class="text-lg sm:text-xl text-white/70 mb-8 max-w-xl mx-auto lg:mx-0">Discover premium pre-owned vehicles with certified quality, transparent pricing, and hassle-free financing options.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"><button onclick="navigateTo('inventory')" class="px-8 py-4 bg-gradient-to-r from-accent to-gold rounded-full text-white font-semibold hover:shadow-2xl hover:shadow-accent/40 transition transform hover:scale-105"> Browse Inventory </button> <button onclick="navigateTo('contact')" class="px-8 py-4 border-2 border-white/30 rounded-full text-white font-semibold hover:bg-white/10 transition"> Book Test Drive </button>
+        </div><!-- Stats -->
+        <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/10">
+         <div class="text-center">
+          <p class="text-3xl sm:text-4xl font-bold gradient-text">500+</p>
+          <p class="text-white/60 text-sm">Cars Sold</p>
+         </div>
+         <div class="text-center">
+          <p class="text-3xl sm:text-4xl font-bold gradient-text">98%</p>
+          <p class="text-white/60 text-sm">Happy Clients</p>
+         </div>
+         <div class="text-center">
+          <p class="text-3xl sm:text-4xl font-bold gradient-text">10+</p>
+          <p class="text-white/60 text-sm">Years Trust</p>
+         </div>
+        </div>
+       </div><!-- Hero Car Image -->
+       <div class="relative floating">
+        <div class="absolute inset-0 bg-gradient-to-r from-accent/30 to-gold/30 rounded-3xl blur-3xl"></div>
+        <div class="relative bg-gradient-to-br from-white/10 to-white/5 rounded-3xl p-6 backdrop-blur-sm border border-white/10">
+         <svg viewbox="0 0 400 200" class="w-full h-auto"><!-- Stylized Car SVG --> <defs>
+           <lineargradient id="carGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#e94560" />
+            <stop offset="100%" style="stop-color:#f5a623" />
+           </lineargradient>
+           <lineargradient id="windowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#4a90d9" />
+            <stop offset="100%" style="stop-color:#1a1a2e" />
+           </lineargradient>
+          </defs> <!-- Car Body --> <path d="M50 140 L70 140 L90 100 L150 80 L280 80 L320 100 L350 140 L360 140 L360 160 L340 160 L340 155 C340 145 330 135 320 135 L290 135 C280 135 270 145 270 155 L270 160 L130 160 L130 155 C130 145 120 135 110 135 L80 135 C70 135 60 145 60 155 L60 160 L40 160 L40 140 Z" fill="url(#carGrad)" /> <!-- Windows --> <path d="M100 100 L145 82 L230 82 L230 100 L100 100 Z" fill="url(#windowGrad)" opacity="0.8" /> <path d="M240 82 L275 82 L305 100 L240 100 Z" fill="url(#windowGrad)" opacity="0.8" /> <!-- Headlights --> <ellipse cx="340" cy="130" rx="12" ry="8" fill="#fff" opacity="0.9" /> <ellipse cx="60" cy="130" rx="12" ry="8" fill="#fff" opacity="0.9" /> <!-- Wheels --> <circle cx="95" cy="155" r="28" fill="#1a1a2e" /> <circle cx="95" cy="155" r="20" fill="#333" /> <circle cx="95" cy="155" r="8" fill="#666" /> <circle cx="305" cy="155" r="28" fill="#1a1a2e" /> <circle cx="305" cy="155" r="20" fill="#333" /> <circle cx="305" cy="155" r="8" fill="#666" /> <!-- Details --> <rect x="160" y="125" width="80" height="4" rx="2" fill="#1a1a2e" opacity="0.3" /> <circle cx="175" cy="95" r="3" fill="#fff" opacity="0.5" />
+         </svg>
+         <div class="absolute bottom-4 left-4 right-4 bg-white/10 backdrop-blur-md rounded-xl p-4">
+          <div class="flex justify-between items-center">
+           <div>
+            <p class="text-white font-semibold">Featured: Maruti Suzuki Swift</p>
+            <p class="text-gold text-xl font-bold">₹4.50 Lakh</p>
+           </div><button onclick="viewCarDetails(0)" class="px-4 py-2 bg-accent rounded-lg text-white text-sm font-medium hover:bg-accent/80 transition">View</button>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Scroll Indicator -->
+     <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/50 animate-bounce hidden sm:block">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+     </div>
+    </section><!-- Featured Cars Section -->
+    <section class="py-16 sm:py-24 bg-cream">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12"><span class="text-accent font-medium">Our Collection</span>
+       <h2 class="text-3xl sm:text-4xl font-playfair font-bold text-primary mt-2">Featured Vehicles</h2>
+       <p class="text-primary/60 mt-4 max-w-2xl mx-auto">Hand-picked premium vehicles inspected by our experts and ready for their new owners.</p>
+      </div>
+      <div id="featured-cars" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"><!-- Cars will be rendered by JS -->
+      </div>
+      <div class="text-center mt-12"><button onclick="navigateTo('inventory')" class="px-8 py-4 bg-primary text-white rounded-full font-semibold hover:bg-secondary transition"> View All Inventory → </button>
+      </div>
+     </div>
+    </section><!-- Why Choose Us -->
+    <section class="py-16 sm:py-24 bg-primary">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12"><span class="text-gold font-medium">Why KB Auto Empire</span>
+       <h2 class="text-3xl sm:text-4xl font-playfair font-bold text-white mt-2">The KB Advantage</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+       <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-accent/50 transition group">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-accent to-gold flex items-center justify-center mb-4 group-hover:scale-110 transition">
+         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <h3 class="text-white font-semibold text-lg mb-2">Certified Quality</h3>
+        <p class="text-white/60 text-sm">Every car undergoes 150+ point inspection by certified mechanics.</p>
+       </div>
+       <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-accent/50 transition group">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-accent to-gold flex items-center justify-center mb-4 group-hover:scale-110 transition">
+         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <h3 class="text-white font-semibold text-lg mb-2">Best Price Guarantee</h3>
+        <p class="text-white/60 text-sm">Transparent pricing with no hidden charges. Best value assured.</p>
+       </div>
+       <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-accent/50 transition group">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-accent to-gold flex items-center justify-center mb-4 group-hover:scale-110 transition">
+         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+         </svg>
+        </div>
+        <h3 class="text-white font-semibold text-lg mb-2">Easy Documentation</h3>
+        <p class="text-white/60 text-sm">Hassle-free RC transfer and complete paperwork assistance.</p>
+       </div>
+       <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-accent/50 transition group">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-accent to-gold flex items-center justify-center mb-4 group-hover:scale-110 transition">
+         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+         </svg>
+        </div>
+        <h3 class="text-white font-semibold text-lg mb-2">Flexible Financing</h3>
+        <p class="text-white/60 text-sm">Easy EMI options with multiple bank tie-ups. Low interest rates.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Testimonials -->
+    <section class="py-16 sm:py-24 bg-cream">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12"><span class="text-accent font-medium">Testimonials</span>
+       <h2 class="text-3xl sm:text-4xl font-playfair font-bold text-primary mt-2">What Our Customers Say</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+       <div class="testimonial-card rounded-2xl p-6 border border-white/10">
+        <div class="flex items-center gap-1 mb-4">
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+        </div>
+        <p class="text-white/80 mb-4">"Bought my Honda City from KB Auto Empire. The car was in excellent condition and the entire process was smooth. Highly recommended!"</p>
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-gold flex items-center justify-center text-white font-bold">
+          R
+         </div>
+         <div>
+          <p class="text-white font-medium">Rahul Sharma</p>
+          <p class="text-white/50 text-sm">Delhi</p>
+         </div>
+        </div>
+       </div>
+       <div class="testimonial-card rounded-2xl p-6 border border-white/10">
+        <div class="flex items-center gap-1 mb-4">
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+        </div>
+        <p class="text-white/80 mb-4">"Best dealership for second-hand cars! They helped me get finance approval quickly. The Hyundai Creta I bought runs perfectly."</p>
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-gold flex items-center justify-center text-white font-bold">
+          P
+         </div>
+         <div>
+          <p class="text-white font-medium">Priya Patel</p>
+          <p class="text-white/50 text-sm">Mumbai</p>
+         </div>
+        </div>
+       </div>
+       <div class="testimonial-card rounded-2xl p-6 border border-white/10">
+        <div class="flex items-center gap-1 mb-4">
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+         <svg class="w-5 h-5 text-gold" fill="currentColor" viewbox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+        </div>
+        <p class="text-white/80 mb-4">"Transparent dealing and no hidden charges. Bought a Tata Nexon and it was exactly as described. Great after-sales support too!"</p>
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-gold flex items-center justify-center text-white font-bold">
+          A
+         </div>
+         <div>
+          <p class="text-white font-medium">Amit Kumar</p>
+          <p class="text-white/50 text-sm">Bangalore</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- INVENTORY PAGE -->
+   <div id="page-inventory" class="page">
+    <section class="pt-24 pb-16 bg-cream min-h-screen">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+       <h1 class="text-3xl sm:text-4xl font-playfair font-bold text-primary">Our Inventory</h1>
+       <p class="text-primary/60 mt-2">Find your perfect pre-owned vehicle from our premium collection</p>
+      </div><!-- Filters -->
+      <div class="bg-white rounded-2xl shadow-lg p-4 sm:p-6 mb-8">
+       <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div><label class="block text-sm font-medium text-primary/70 mb-1">Brand</label> <select id="filter-brand" onchange="filterCars()" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-cream focus:border-accent transition"> <option value="">All Brands</option> <option value="Maruti Suzuki">Maruti Suzuki</option> <option value="Hyundai">Hyundai</option> <option value="Tata">Tata</option> <option value="Honda">Honda</option> <option value="Toyota">Toyota</option> <option value="Mahindra">Mahindra</option> <option value="Kia">Kia</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-primary/70 mb-1">Fuel Type</label> <select id="filter-fuel" onchange="filterCars()" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-cream focus:border-accent transition"> <option value="">All Fuel Types</option> <option value="Petrol">Petrol</option> <option value="Diesel">Diesel</option> <option value="CNG">CNG</option> <option value="Electric">Electric</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-primary/70 mb-1">Price Range</label> <select id="filter-price" onchange="filterCars()" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-cream focus:border-accent transition"> <option value="">All Prices</option> <option value="0-5">Under ₹5 Lakh</option> <option value="5-10">₹5 - ₹10 Lakh</option> <option value="10-15">₹10 - ₹15 Lakh</option> <option value="15-100">Above ₹15 Lakh</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-primary/70 mb-1">Year</label> <select id="filter-year" onchange="filterCars()" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-cream focus:border-accent transition"> <option value="">All Years</option> <option value="2023">2023</option> <option value="2022">2022</option> <option value="2021">2021</option> <option value="2020">2020</option> <option value="2019">2019</option> <option value="2018">2018</option> </select>
+        </div>
+        <div class="flex items-end"><button onclick="resetFilters()" class="w-full px-4 py-2.5 bg-primary text-white rounded-xl hover:bg-secondary transition"> Reset Filters </button>
+        </div>
+       </div>
+      </div><!-- Car Grid -->
+      <div id="inventory-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Cars rendered by JS -->
+      </div>
+      <div id="no-results" class="hidden text-center py-12">
+       <svg class="w-16 h-16 mx-auto text-primary/30 mb-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg>
+       <p class="text-primary/60 text-lg">No cars match your filters. Try adjusting your search criteria.</p>
+      </div>
+     </div>
+    </section>
+   </div><!-- CAR DETAILS PAGE -->
+   <div id="page-car-details" class="page">
+    <section class="pt-24 pb-16 bg-cream min-h-screen">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><button onclick="navigateTo('inventory')" class="flex items-center gap-2 text-primary/70 hover:text-accent mb-6 transition">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg> Back to Inventory </button>
+      <div id="car-details-content"><!-- Car details rendered by JS -->
+      </div>
+     </div>
+    </section>
+   </div><!-- ABOUT PAGE -->
+   <div id="page-about" class="page">
+    <section class="pt-24 pb-16 bg-cream min-h-screen">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><!-- Hero -->
+      <div class="text-center mb-12"><span class="text-accent font-medium">About Us</span>
+       <h1 class="text-3xl sm:text-4xl font-playfair font-bold text-primary mt-2">Our Story</h1>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+       <div>
+        <div class="bg-gradient-to-br from-accent/10 to-gold/10 rounded-3xl p-8">
+         <svg viewbox="0 0 400 300" class="w-full h-auto"><!-- Showroom SVG --> <rect x="20" y="100" width="360" height="180" fill="#1a1a2e" rx="10" /> <rect x="40" y="120" width="100" height="80" fill="#4a90d9" opacity="0.3" rx="5" /> <rect x="160" y="120" width="100" height="80" fill="#4a90d9" opacity="0.3" rx="5" /> <rect x="280" y="120" width="80" height="80" fill="#4a90d9" opacity="0.3" rx="5" /> <!-- Cars in showroom --> <ellipse cx="90" cy="230" rx="40" ry="15" fill="#e94560" /> <ellipse cx="210" cy="230" rx="45" ry="15" fill="#f5a623" /> <ellipse cx="320" cy="230" rx="35" ry="12" fill="#4a90d9" /> <!-- Sign --> <rect x="120" y="60" width="160" height="30" fill="#e94560" rx="5" /> <text x="200" y="82" text-anchor="middle" fill="white" font-size="14" font-weight="bold">
+           KB AUTO EMPIRE
+          </text> <!-- Decorative elements --> <circle cx="50" cy="70" r="15" fill="#f5a623" opacity="0.3" /> <circle cx="350" cy="70" r="20" fill="#e94560" opacity="0.3" />
+         </svg>
+        </div>
+       </div>
+       <div>
+        <h2 class="text-2xl font-bold text-primary mb-4">Building Trust Since 2014</h2>
+        <p class="text-primary/70 mb-4">KB Auto Empire was founded with a simple vision: to revolutionize the pre-owned car buying experience in India. We believe everyone deserves to drive their dream car without compromising on quality or breaking the bank.</p>
+        <p class="text-primary/70 mb-4">Over the past decade, we've helped thousands of families find their perfect vehicles. Our commitment to transparency, quality, and customer satisfaction has made us one of the most trusted names in the pre-owned car market.</p>
+        <p class="text-primary/70">Every car in our inventory undergoes a rigorous 150+ point inspection. We provide complete service history, accident reports, and genuine documentation to ensure you drive away with complete peace of mind.</p>
+       </div>
+      </div><!-- Values -->
+      <div class="grid sm:grid-cols-3 gap-6 mb-16">
+       <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-accent to-gold flex items-center justify-center">
+         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-bold text-primary mb-2">Quality First</h3>
+        <p class="text-primary/60">Only the best vehicles make it to our showroom after thorough inspection.</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-accent to-gold flex items-center justify-center">
+         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-bold text-primary mb-2">Customer Centric</h3>
+        <p class="text-primary/60">Your satisfaction is our priority. We go above and beyond for every customer.</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-accent to-gold flex items-center justify-center">
+         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-bold text-primary mb-2">100% Transparent</h3>
+        <p class="text-primary/60">No hidden charges, complete documentation, and honest pricing always.</p>
+       </div>
+      </div><!-- Team -->
+      <div class="text-center mb-8">
+       <h2 class="text-2xl font-bold text-primary">Meet Our Team</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+       <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-accent to-gold flex items-center justify-center text-white text-2xl font-bold">
+         KS
+        </div>
+        <h3 class="font-bold text-primary">Kiran Singh</h3>
+        <p class="text-accent text-sm">Founder &amp; CEO</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-gold to-accent flex items-center justify-center text-white text-2xl font-bold">
+         BM
+        </div>
+        <h3 class="font-bold text-primary">Bharat Mehta</h3>
+        <p class="text-accent text-sm">Sales Director</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-accent to-gold flex items-center justify-center text-white text-2xl font-bold">
+         AR
+        </div>
+        <h3 class="font-bold text-primary">Anjali Rao</h3>
+        <p class="text-accent text-sm">Finance Manager</p>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-gold to-accent flex items-center justify-center text-white text-2xl font-bold">
+         VK
+        </div>
+        <h3 class="font-bold text-primary">Vinod Kumar</h3>
+        <p class="text-accent text-sm">Service Head</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- CONTACT PAGE -->
+   <div id="page-contact" class="page">
+    <section class="pt-24 pb-16 bg-cream min-h-screen">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12"><span class="text-accent font-medium">Get In Touch</span>
+       <h1 class="text-3xl sm:text-4xl font-playfair font-bold text-primary mt-2">Contact Us</h1>
+       <p class="text-primary/60 mt-2">We'd love to hear from you. Visit us or send us a message!</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8"><!-- Contact Form -->
+       <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-primary mb-6">Send Us a Message</h2>
+        <form id="contact-form" onsubmit="submitContactForm(event)">
+         <div class="grid sm:grid-cols-2 gap-4 mb-4">
+          <div><label for="contact-name" class="block text-sm font-medium text-primary/70 mb-1">Your Name</label> <input type="text" id="contact-name" required class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition" placeholder="John Doe">
+          </div>
+          <div><label for="contact-phone" class="block text-sm font-medium text-primary/70 mb-1">Phone Number</label> <input type="tel" id="contact-phone" required class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition" placeholder="+91 98765 43210">
+          </div>
+         </div>
+         <div class="mb-4"><label for="contact-email" class="block text-sm font-medium text-primary/70 mb-1">Email Address</label> <input type="email" id="contact-email" required class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition" placeholder="john@example.com">
+         </div>
+         <div class="mb-4"><label for="contact-subject" class="block text-sm font-medium text-primary/70 mb-1">Subject</label> <select id="contact-subject" class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition"> <option>General Inquiry</option> <option>Book Test Drive</option> <option>Finance Query</option> <option>Sell My Car</option> <option>Feedback</option> </select>
+         </div>
+         <div class="mb-6"><label for="contact-message" class="block text-sm font-medium text-primary/70 mb-1">Message</label> <textarea id="contact-message" rows="4" class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition resize-none" placeholder="How can we help you?"></textarea>
+         </div><button type="submit" class="w-full py-4 bg-gradient-to-r from-accent to-gold text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-accent/30 transition"> Send Message </button>
+        </form>
+        <div id="contact-success" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-xl text-center">
+         ✓ Thank you! We'll get back to you within 24 hours.
+        </div>
+       </div><!-- Contact Info -->
+       <div class="space-y-6">
+        <div class="bg-primary rounded-2xl p-6 sm:p-8 text-white">
+         <h2 class="text-xl font-bold mb-6">Contact Information</h2>
+         <div class="space-y-4">
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+           </div>
+           <div>
+            <h3 class="font-semibold">Visit Our Showroom</h3>
+            <p id="contact-address" class="text-white/70">123, Auto Hub Complex, MG Road, Sector 18, Noida, UP - 201301</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+           </div>
+           <div>
+            <h3 class="font-semibold">Call Us</h3>
+            <p id="contact-phone-display" class="text-white/70">+91 98765 43210</p>
+            <p class="text-white/70">+91 11 4567 8900</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+           </div>
+           <div>
+            <h3 class="font-semibold">Email Us</h3>
+            <p id="contact-email-display" class="text-white/70">info@kbautoempire.com</p>
+            <p class="text-white/70">sales@kbautoempire.com</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+           </div>
+           <div>
+            <h3 class="font-semibold">Working Hours</h3>
+            <p class="text-white/70">Mon - Sat: 9:00 AM - 8:00 PM</p>
+            <p class="text-white/70">Sunday: 10:00 AM - 6:00 PM</p>
+           </div>
+          </div>
+         </div>
+        </div><!-- Map -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden h-64">
+         <div class="w-full h-full bg-gradient-to-br from-primary/5 to-accent/5 flex items-center justify-center relative">
+          <svg viewbox="0 0 400 200" class="w-full h-full absolute inset-0 opacity-30"><!-- Simplified map representation --> <rect x="0" y="0" width="400" height="200" fill="#e8e8e8" /> <path d="M0 100 Q100 80 200 100 T400 100" stroke="#ccc" stroke-width="8" fill="none" /> <path d="M50 0 L50 200" stroke="#ddd" stroke-width="4" /> <path d="M150 0 L150 200" stroke="#ddd" stroke-width="4" /> <path d="M250 0 L250 200" stroke="#ddd" stroke-width="4" /> <path d="M350 0 L350 200" stroke="#ddd" stroke-width="4" /> <rect x="180" y="60" width="40" height="80" fill="#1a1a2e" opacity="0.3" rx="5" /> <rect x="240" y="70" width="30" height="60" fill="#1a1a2e" opacity="0.3" rx="5" /> <rect x="120" y="80" width="35" height="50" fill="#1a1a2e" opacity="0.3" rx="5" />
+          </svg>
+          <div class="relative z-10 text-center">
+           <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-accent flex items-center justify-center pulse-glow">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            </svg>
+           </div>
+           <p class="text-primary font-medium">KB Auto Empire</p>
+           <p class="text-primary/60 text-sm">Sector 18, Noida</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Footer -->
+   <footer class="bg-primary py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+      <div>
+       <div class="flex items-center gap-2 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-gold flex items-center justify-center"><span class="text-white font-bold">KB</span>
+        </div>
+        <div>
+         <h3 class="text-white font-bold">Auto Empire</h3>
+         <p class="text-white/60 text-xs">Premium Pre-Owned</p>
+        </div>
+       </div>
+       <p class="text-white/60 text-sm">Your trusted partner for premium pre-owned vehicles. Quality, transparency, and customer satisfaction guaranteed.</p>
+      </div>
+      <div>
+       <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+       <div class="space-y-2"><a onclick="navigateTo('home')" class="block text-white/60 hover:text-gold cursor-pointer transition">Home</a> <a onclick="navigateTo('inventory')" class="block text-white/60 hover:text-gold cursor-pointer transition">Inventory</a> <a onclick="navigateTo('about')" class="block text-white/60 hover:text-gold cursor-pointer transition">About Us</a> <a onclick="navigateTo('contact')" class="block text-white/60 hover:text-gold cursor-pointer transition">Contact</a>
+       </div>
+      </div>
+      <div>
+       <h4 class="text-white font-semibold mb-4">Popular Brands</h4>
+       <div class="space-y-2">
+        <p class="text-white/60">Maruti Suzuki</p>
+        <p class="text-white/60">Hyundai</p>
+        <p class="text-white/60">Tata Motors</p>
+        <p class="text-white/60">Honda</p>
+       </div>
+      </div>
+      <div>
+       <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+       <div class="flex gap-3"><a href="#" class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-accent transition">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+         </svg></a> <a href="#" class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-accent transition">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a> <a href="#" class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-accent transition">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+         </svg></a> <a href="#" class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-accent transition">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+     <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-white/60 text-sm">© 2024 KB Auto Empire. All rights reserved.</p>
+      <div class="flex gap-6 text-sm"><a href="#" class="text-white/60 hover:text-gold transition">Privacy Policy</a> <a href="#" class="text-white/60 hover:text-gold transition">Terms of Service</a>
+      </div>
+     </div>
+    </div>
+   </footer><!-- WhatsApp Button --> <a href="https://wa.me/919876543210?text=Hi%20KB%20Auto%20Empire!%20I'm%20interested%20in%20buying%20a%20car." target="_blank" rel="noopener noreferrer" class="whatsapp-btn w-14 h-14 rounded-full bg-green-500 flex items-center justify-center shadow-lg hover:bg-green-600 transition">
+    <svg class="w-7 h-7 text-white" fill="currentColor" viewbox="0 0 24 24">
+     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg></a>
+  </div>
+  <script>
+    // Car Data - Real Indian Cars
+    const carsData = [
+      {
+        id: 0,
+        name: "Maruti Suzuki Swift",
+        brand: "Maruti Suzuki",
+        model: "Swift VXI",
+        year: 2022,
+        price: 4.5,
+        fuel: "Petrol",
+        transmission: "Manual",
+        km: 25000,
+        owners: 1,
+        color: "Pearl Arctic White",
+        engine: "1197 cc",
+        mileage: "22.56 kmpl",
+        seats: 5,
+        features: ["ABS", "Airbags", "Power Steering", "AC", "Music System", "Central Locking"],
+        description: "Well-maintained first owner Swift with complete service history. Perfect for city driving with excellent fuel efficiency.",
+        images: ["Swift Front", "Swift Side", "Swift Interior", "Swift Dashboard"]
+      },
+      {
+        id: 1,
+        name: "Hyundai Creta",
+        brand: "Hyundai",
+        model: "Creta SX",
+        year: 2021,
+        price: 12.5,
+        fuel: "Diesel",
+        transmission: "Automatic",
+        km: 35000,
+        owners: 1,
+        color: "Phantom Black",
+        engine: "1493 cc",
+        mileage: "21.4 kmpl",
+        seats: 5,
+        features: ["Sunroof", "Touchscreen", "Rear Camera", "Cruise Control", "Wireless Charging", "Ventilated Seats"],
+        description: "Premium SUV with all features. Panoramic sunroof, leather seats, and Bose sound system. Perfect family car.",
+        images: ["Creta Front", "Creta Side", "Creta Interior", "Creta Dashboard"]
+      },
+      {
+        id: 2,
+        name: "Tata Nexon",
+        brand: "Tata",
+        model: "Nexon XZ+",
+        year: 2023,
+        price: 9.8,
+        fuel: "Petrol",
+        transmission: "Manual",
+        km: 12000,
+        owners: 1,
+        color: "Flame Red",
+        engine: "1199 cc",
+        mileage: "17.4 kmpl",
+        seats: 5,
+        features: ["5-Star Safety", "Touchscreen", "Connected Car", "LED DRLs", "Rear AC Vents", "Auto Climate"],
+        description: "5-star NCAP rated SUV with excellent safety features. Low mileage, almost new condition with warranty.",
+        images: ["Nexon Front", "Nexon Side", "Nexon Interior", "Nexon Dashboard"]
+      },
+      {
+        id: 3,
+        name: "Honda City",
+        brand: "Honda",
+        model: "City V CVT",
+        year: 2022,
+        price: 11.2,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        km: 28000,
+        owners: 1,
+        color: "Platinum White Pearl",
+        engine: "1498 cc",
+        mileage: "18.4 kmpl",
+        seats: 5,
+        features: ["Lane Watch Camera", "Sunroof", "LED Headlamps", "Honda Connect", "6 Airbags", "Paddle Shifters"],
+        description: "Executive sedan in pristine condition. Sunroof, CVT automatic, and all Honda advanced safety features.",
+        images: ["City Front", "City Side", "City Interior", "City Dashboard"]
+      },
+      {
+        id: 4,
+        name: "Toyota Innova Crysta",
+        brand: "Toyota",
+        model: "Crysta GX",
+        year: 2020,
+        price: 16.5,
+        fuel: "Diesel",
+        transmission: "Manual",
+        km: 55000,
+        owners: 2,
+        color: "Super White",
+        engine: "2393 cc",
+        mileage: "15.1 kmpl",
+        seats: 7,
+        features: ["Captain Seats", "Rear AC", "Touchscreen", "ABS", "7 Airbags", "Cruise Control"],
+        description: "India's favorite MPV. Captain seats, excellent comfort, and Toyota reliability. Perfect for long trips.",
+        images: ["Innova Front", "Innova Side", "Innova Interior", "Innova Dashboard"]
+      },
+      {
+        id: 5,
+        name: "Mahindra XUV700",
+        brand: "Mahindra",
+        model: "XUV700 AX7",
+        year: 2023,
+        price: 18.9,
+        fuel: "Diesel",
+        transmission: "Automatic",
+        km: 8000,
+        owners: 1,
+        color: "Midnight Black",
+        engine: "2184 cc",
+        mileage: "16.0 kmpl",
+        seats: 7,
+        features: ["ADAS", "Panoramic Sunroof", "AdrenoX Connect", "3D Sound", "Driver Drowsiness Alert", "Smart Door Handles"],
+        description: "Top-spec XUV700 with ADAS Level 2. Almost new with advanced driver assistance and premium features.",
+        images: ["XUV700 Front", "XUV700 Side", "XUV700 Interior", "XUV700 Dashboard"]
+      },
+      {
+        id: 6,
+        name: "Kia Seltos",
+        brand: "Kia",
+        model: "Seltos HTX",
+        year: 2022,
+        price: 13.2,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        km: 22000,
+        owners: 1,
+        color: "Gravity Grey",
+        engine: "1497 cc",
+        mileage: "16.5 kmpl",
+        seats: 5,
+        features: ["10.25\" Display", "Bose Audio", "Ventilated Seats", "UVO Connect", "360 Camera", "LED Headlamps"],
+        description: "Feature-loaded compact SUV with premium interiors. Bose audio system and connected car features.",
+        images: ["Seltos Front", "Seltos Side", "Seltos Interior", "Seltos Dashboard"]
+      },
+      {
+        id: 7,
+        name: "Maruti Baleno",
+        brand: "Maruti Suzuki",
+        model: "Baleno Alpha",
+        year: 2023,
+        price: 7.8,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        km: 10000,
+        owners: 1,
+        color: "Nexa Blue",
+        engine: "1197 cc",
+        mileage: "22.9 kmpl",
+        seats: 5,
+        features: ["SmartPlay Pro+", "360 View Camera", "Head-Up Display", "6 Airbags", "Auto AC", "LED Projector Lamps"],
+        description: "New generation Baleno with head-up display. Almost new with full warranty remaining.",
+        images: ["Baleno Front", "Baleno Side", "Baleno Interior", "Baleno Dashboard"]
+      },
+      {
+        id: 8,
+        name: "Hyundai i20",
+        brand: "Hyundai",
+        model: "i20 Asta",
+        year: 2021,
+        price: 8.2,
+        fuel: "Petrol",
+        transmission: "Manual",
+        km: 30000,
+        owners: 1,
+        color: "Polar White",
+        engine: "1197 cc",
+        mileage: "20.35 kmpl",
+        seats: 5,
+        features: ["Sunroof", "BlueLink", "Bose Audio", "Wireless Charger", "Digital Cluster", "Auto Headlamps"],
+        description: "Premium hatchback with sunroof and Bose audio. Excellent condition with all features working perfectly.",
+        images: ["i20 Front", "i20 Side", "i20 Interior", "i20 Dashboard"]
+      }
+    ];
+
+    // Default config
+    const defaultConfig = {
+      hero_title: "Find Your Dream Car Today",
+      hero_subtitle: "Discover premium pre-owned vehicles with certified quality, transparent pricing, and hassle-free financing options.",
+      company_phone: "+91 98765 43210",
+      company_email: "info@kbautoempire.com",
+      company_address: "123, Auto Hub Complex, MG Road, Sector 18, Noida, UP - 201301",
+      primary_color: "#1a1a2e",
+      secondary_color: "#e94560",
+      accent_color: "#f5a623",
+      text_color: "#1a1a2e",
+      background_color: "#faf8f5"
+    };
+
+    let config = { ...defaultConfig };
+    let currentPage = 'home';
+    let selectedCar = null;
+    let filteredCars = [...carsData];
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          updateUI();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (v) => { cfg.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+            },
+            {
+              get: () => cfg.primary_color || defaultConfig.primary_color,
+              set: (v) => { cfg.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+            },
+            {
+              get: () => cfg.secondary_color || defaultConfig.secondary_color,
+              set: (v) => { cfg.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+            },
+            {
+              get: () => cfg.accent_color || defaultConfig.accent_color,
+              set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ["hero_title", cfg.hero_title || defaultConfig.hero_title],
+          ["hero_subtitle", cfg.hero_subtitle || defaultConfig.hero_subtitle],
+          ["company_phone", cfg.company_phone || defaultConfig.company_phone],
+          ["company_email", cfg.company_email || defaultConfig.company_email],
+          ["company_address", cfg.company_address || defaultConfig.company_address]
+        ])
+      });
+    }
+
+    function updateUI() {
+      // Update hero
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      if (heroTitle) heroTitle.innerHTML = config.hero_title.replace('Dream Car', '<span class="gradient-text">Dream Car</span>');
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle;
+
+      // Update contact info
+      const contactAddress = document.getElementById('contact-address');
+      const contactPhoneDisplay = document.getElementById('contact-phone-display');
+      const contactEmailDisplay = document.getElementById('contact-email-display');
+      if (contactAddress) contactAddress.textContent = config.company_address;
+      if (contactPhoneDisplay) contactPhoneDisplay.textContent = config.company_phone;
+      if (contactEmailDisplay) contactEmailDisplay.textContent = config.company_email;
+    }
+
+    // Navigation
+    function navigateTo(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page-${page}`).classList.add('active');
+      
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === page);
+      });
+      
+      currentPage = page;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      if (page === 'inventory') {
+        renderInventory();
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+      
+      menu.classList.toggle('open');
+      menuIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    // Car Card Component
+    function createCarCard(car, isFeatured = false) {
+      const carColors = ['#e94560', '#f5a623', '#4a90d9', '#2ecc71', '#9b59b6', '#e67e22', '#1abc9c', '#34495e', '#e74c3c'];
+      const color = carColors[car.id % carColors.length];
+      
+      return `
+        <div class="car-card bg-white rounded-2xl shadow-lg overflow-hidden card-shine">
+          <div class="relative h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
+            <svg viewBox="0 0 200 100" class="w-4/5 h-auto">
+              <defs>
+                <linearGradient id="carGrad${car.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:${color}"/>
+                  <stop offset="100%" style="stop-color:${color}88"/>
+                </linearGradient>
+              </defs>
+              <path d="M25 70 L35 70 L45 50 L75 40 L140 40 L160 50 L175 70 L180 70 L180 80 L170 80 L170 78 C170 73 165 68 160 68 L145 68 C140 68 135 73 135 78 L135 80 L65 80 L65 78 C65 73 60 68 55 68 L40 68 C35 68 30 73 30 78 L30 80 L20 80 L20 70 Z" fill="url(#carGrad${car.id})"/>
+              <path d="M50 50 L73 41 L115 41 L115 50 L50 50 Z" fill="#87CEEB" opacity="0.7"/>
+              <path d="M120 41 L138 41 L153 50 L120 50 Z" fill="#87CEEB" opacity="0.7"/>
+              <circle cx="48" cy="78" r="14" fill="#1a1a2e"/>
+              <circle cx="48" cy="78" r="10" fill="#333"/>
+              <circle cx="48" cy="78" r="4" fill="#666"/>
+              <circle cx="153" cy="78" r="14" fill="#1a1a2e"/>
+              <circle cx="153" cy="78" r="10" fill="#333"/>
+              <circle cx="153" cy="78" r="4" fill="#666"/>
+              <ellipse cx="170" cy="65" rx="6" ry="4" fill="#fff" opacity="0.8"/>
+              <ellipse cx="30" cy="65" rx="6" ry="4" fill="#fff" opacity="0.8"/>
+            </svg>
+            <div class="absolute top-3 left-3 px-3 py-1 bg-primary/90 text-white text-xs font-medium rounded-full">
+              ${car.year}
+            </div>
+            ${car.owners === 1 ? '<div class="absolute top-3 right-3 px-3 py-1 bg-green-500 text-white text-xs font-medium rounded-full">1st Owner</div>' : ''}
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h3 class="font-bold text-primary text-lg">${car.name}</h3>
+                <p class="text-primary/60 text-sm">${car.model}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 bg-cream rounded-lg text-xs text-primary/70">${car.fuel}</span>
+              <span class="px-2 py-1 bg-cream rounded-lg text-xs text-primary/70">${car.transmission}</span>
+              <span class="px-2 py-1 bg-cream rounded-lg text-xs text-primary/70">${(car.km/1000).toFixed(0)}k km</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <p class="text-2xl font-bold gradient-text">₹${car.price} Lakh</p>
+              <button onclick="viewCarDetails(${car.id})" class="px-4 py-2 bg-primary text-white rounded-lg font-medium hover:bg-secondary transition text-sm">
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // View car details
+    function viewCarDetails(carId) {
+      selectedCar = carsData.find(c => c.id === carId);
+      if (!selectedCar) return;
+      
+      const carColors = ['#e94560', '#f5a623', '#4a90d9', '#2ecc71', '#9b59b6', '#e67e22', '#1abc9c', '#34495e', '#e74c3c'];
+      const color = carColors[selectedCar.id % carColors.length];
+      
+      const content = document.getElementById('car-details-content');
+      content.innerHTML = `
+        <div class="grid lg:grid-cols-2 gap-8">
+          <!-- Gallery -->
+          <div>
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden mb-4">
+              <div id="main-image" class="h-72 sm:h-96 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                <svg viewBox="0 0 300 150" class="w-4/5 h-auto">
+                  <defs>
+                    <linearGradient id="detailCarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:${color}"/>
+                      <stop offset="100%" style="stop-color:${color}88"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M35 105 L53 105 L68 75 L113 60 L210 60 L240 75 L263 105 L270 105 L270 120 L255 120 L255 117 C255 109 248 102 240 102 L218 102 C210 102 203 109 203 117 L203 120 L98 120 L98 117 C98 109 91 102 83 102 L60 102 C52 102 45 109 45 117 L45 120 L30 120 L30 105 Z" fill="url(#detailCarGrad)"/>
+                  <path d="M75 75 L110 62 L173 62 L173 75 L75 75 Z" fill="#87CEEB" opacity="0.7"/>
+                  <path d="M180 62 L207 62 L230 75 L180 75 Z" fill="#87CEEB" opacity="0.7"/>
+                  <circle cx="72" cy="117" r="21" fill="#1a1a2e"/>
+                  <circle cx="72" cy="117" r="15" fill="#333"/>
+                  <circle cx="72" cy="117" r="6" fill="#666"/>
+                  <circle cx="230" cy="117" r="21" fill="#1a1a2e"/>
+                  <circle cx="230" cy="117" r="15" fill="#333"/>
+                  <circle cx="230" cy="117" r="6" fill="#666"/>
+                  <ellipse cx="255" cy="97" rx="9" ry="6" fill="#fff" opacity="0.8"/>
+                  <ellipse cx="45" cy="97" rx="9" ry="6" fill="#fff" opacity="0.8"/>
+                  <rect x="120" cy="88" width="60" height="3" rx="1.5" fill="#1a1a2e" opacity="0.3"/>
+                </svg>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              ${selectedCar.images.map((img, i) => `
+                <button class="gallery-thumb h-16 bg-white rounded-lg border-2 border-gray-200 flex items-center justify-center text-xs text-primary/60 hover:border-accent transition ${i === 0 ? 'active border-accent' : ''}">
+                  ${img}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          
+          <!-- Details -->
+          <div>
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <h1 class="text-2xl sm:text-3xl font-bold text-primary">${selectedCar.name}</h1>
+                  <p class="text-primary/60">${selectedCar.model} • ${selectedCar.year}</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-3xl font-bold gradient-text">₹${selectedCar.price} Lakh</p>
+                  <p class="text-primary/60 text-sm">Ex-showroom price</p>
+                </div>
+              </div>
+              
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-3 py-1.5 bg-cream rounded-lg text-sm text-primary/80 font-medium">${selectedCar.fuel}</span>
+                <span class="px-3 py-1.5 bg-cream rounded-lg text-sm text-primary/80 font-medium">${selectedCar.transmission}</span>
+                <span class="px-3 py-1.5 bg-cream rounded-lg text-sm text-primary/80 font-medium">${selectedCar.km.toLocaleString()} km</span>
+                <span class="px-3 py-1.5 bg-cream rounded-lg text-sm text-primary/80 font-medium">${selectedCar.owners === 1 ? '1st Owner' : selectedCar.owners + ' Owners'}</span>
+              </div>
+              
+              <p class="text-primary/70 mb-6">${selectedCar.description}</p>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <button onclick="showEnquiryForm()" class="py-3 bg-gradient-to-r from-accent to-gold text-white font-semibold rounded-xl hover:shadow-lg transition">
+                  Send Enquiry
+                </button>
+                <button onclick="showTestDriveForm()" class="py-3 border-2 border-primary text-primary font-semibold rounded-xl hover:bg-primary hover:text-white transition">
+                  Book Test Drive
+                </button>
+              </div>
+            </div>
+            
+            <!-- Specifications -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+              <h2 class="text-xl font-bold text-primary mb-4">Specifications</h2>
+              <div class="space-y-0">
+                <div class="spec-row flex justify-between py-3 px-3 rounded-lg">
+                  <span class="text-primary/60">Engine</span>
+                  <span class="font-medium text-primary">${selectedCar.engine}</span>
+                </div>
+                <div class="spec-row flex justify-between py-3 px-3 rounded-lg">
+                  <span class="text-primary/60">Mileage</span>
+                  <span class="font-medium text-primary">${selectedCar.mileage}</span>
+                </div>
+                <div class="spec-row flex justify-between py-3 px-3 rounded-lg">
+                  <span class="text-primary/60">Fuel Type</span>
+                  <span class="font-medium text-primary">${selectedCar.fuel}</span>
+                </div>
+                <div class="spec-row flex justify-between py-3 px-3 rounded-lg">
+                  <span class="text-primary/60">Transmission</span>
+                  <span class="font-medium text-primary">${selectedCar.transmission}</span>
+                </div>
+                <div class="spec-row flex justify-between py-3 px-3 rounded-lg">
+                  <span class="text-primary/60">Seating Capacity</span>
+                  <span class="font-medium text-primary">${selectedCar.seats} Seats</span>
+                </div>
+                <div class="spec-row flex justify-between py-3 px-3 rounded-lg">
+                  <span class="text-primary/60">Color</span>
+                  <span class="font-medium text-primary">${selectedCar.color}</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Features -->
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+              <h2 class="text-xl font-bold text-primary mb-4">Features</h2>
+              <div class="flex flex-wrap gap-2">
+                ${selectedCar.features.map(f => `
+                  <span class="px-3 py-2 bg-gradient-to-r from-accent/10 to-gold/10 rounded-lg text-sm text-primary font-medium flex items-center gap-1">
+                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    ${f}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Enquiry Modal -->
+        <div id="enquiry-modal" class="fixed inset-0 z-50 hidden">
+          <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal()"></div>
+          <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl">
+            <h3 class="text-xl font-bold text-primary mb-4">Send Enquiry</h3>
+            <p class="text-primary/60 mb-4">Interested in ${selectedCar.name}? Fill the form and we'll contact you.</p>
+            <form onsubmit="submitEnquiry(event)">
+              <div class="space-y-4">
+                <input type="text" placeholder="Your Name" required class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition">
+                <input type="tel" placeholder="Phone Number" required class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition">
+                <input type="email" placeholder="Email Address" class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition">
+                <textarea placeholder="Your Message (Optional)" rows="3" class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition resize-none"></textarea>
+              </div>
+              <div class="flex gap-3 mt-6">
+                <button type="button" onclick="closeModal()" class="flex-1 py-3 border border-gray-200 rounded-xl font-medium hover:bg-gray-50 transition">Cancel</button>
+                <button type="submit" class="flex-1 py-3 bg-gradient-to-r from-accent to-gold text-white rounded-xl font-semibold hover:shadow-lg transition">Submit</button>
+              </div>
+            </form>
+            <div id="enquiry-success" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-xl text-center">
+              ✓ Enquiry submitted! We'll contact you soon.
+            </div>
+          </div>
+        </div>
+        
+        <!-- Test Drive Modal -->
+        <div id="testdrive-modal" class="fixed inset-0 z-50 hidden">
+          <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal()"></div>
+          <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl">
+            <h3 class="text-xl font-bold text-primary mb-4">Book Test Drive</h3>
+            <p class="text-primary/60 mb-4">Schedule a test drive for ${selectedCar.name}</p>
+            <form onsubmit="submitTestDrive(event)">
+              <div class="space-y-4">
+                <input type="text" placeholder="Your Name" required class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition">
+                <input type="tel" placeholder="Phone Number" required class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition">
+                <input type="date" required class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition">
+                <select class="w-full px-4 py-3 border border-gray-200 rounded-xl bg-cream transition">
+                  <option>Preferred Time</option>
+                  <option>Morning (9 AM - 12 PM)</option>
+                  <option>Afternoon (12 PM - 4 PM)</option>
+                  <option>Evening (4 PM - 7 PM)</option>
+                </select>
+              </div>
+              <div class="flex gap-3 mt-6">
+                <button type="button" onclick="closeModal()" class="flex-1 py-3 border border-gray-200 rounded-xl font-medium hover:bg-gray-50 transition">Cancel</button>
+                <button type="submit" class="flex-1 py-3 bg-gradient-to-r from-accent to-gold text-white rounded-xl font-semibold hover:shadow-lg transition">Book Now</button>
+              </div>
+            </form>
+            <div id="testdrive-success" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-xl text-center">
+              ✓ Test drive booked! We'll confirm shortly.
+            </div>
+          </div>
+        </div>
+      `;
+      
+      navigateTo('car-details');
+    }
+
+    function showEnquiryForm() {
+      document.getElementById('enquiry-modal').classList.remove('hidden');
+    }
+
+    function showTestDriveForm() {
+      document.getElementById('testdrive-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('enquiry-modal')?.classList.add('hidden');
+      document.getElementById('testdrive-modal')?.classList.add('hidden');
+    }
+
+    function submitEnquiry(e) {
+      e.preventDefault();
+      document.getElementById('enquiry-success').classList.remove('hidden');
+      e.target.classList.add('hidden');
+      setTimeout(closeModal, 2000);
+    }
+
+    function submitTestDrive(e) {
+      e.preventDefault();
+      document.getElementById('testdrive-success').classList.remove('hidden');
+      e.target.classList.add('hidden');
+      setTimeout(closeModal, 2000);
+    }
+
+    // Inventory filtering
+    function filterCars() {
+      const brand = document.getElementById('filter-brand').value;
+      const fuel = document.getElementById('filter-fuel').value;
+      const price = document.getElementById('filter-price').value;
+      const year = document.getElementById('filter-year').value;
+      
+      filteredCars = carsData.filter(car => {
+        if (brand && car.brand !== brand) return false;
+        if (fuel && car.fuel !== fuel) return false;
+        if (year && car.year.toString() !== year) return false;
+        if (price) {
+          const [min, max] = price.split('-').map(Number);
+          if (car.price < min || car.price > max) return false;
+        }
+        return true;
+      });
+      
+      renderInventory();
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-brand').value = '';
+      document.getElementById('filter-fuel').value = '';
+      document.getElementById('filter-price').value = '';
+      document.getElementById('filter-year').value = '';
+      filteredCars = [...carsData];
+      renderInventory();
+    }
+
+    function renderInventory() {
+      const grid = document.getElementById('inventory-grid');
+      const noResults = document.getElementById('no-results');
+      
+      if (filteredCars.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+      } else {
+        noResults.classList.add('hidden');
+        grid.innerHTML = filteredCars.map(car => createCarCard(car)).join('');
+      }
+    }
+
+    function renderFeaturedCars() {
+      const container = document.getElementById('featured-cars');
+      const featured = carsData.slice(0, 6);
+      container.innerHTML = featured.map(car => createCarCard(car, true)).join('');
+    }
+
+    // Contact form
+    function submitContactForm(e) {
+      e.preventDefault();
+      document.getElementById('contact-success').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        document.getElementById('contact-success').classList.add('hidden');
+      }, 5000);
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFeaturedCars();
+      updateUI();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d5e5cc6d7bc8cf7',t:'MTc3MjQzMzEyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
